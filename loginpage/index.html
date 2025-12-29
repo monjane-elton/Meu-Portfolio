@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página de Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(#4b2e83, #6a4fbf);
+            background-size: cover;
+            background-position: center;
+            transition: 0.3s ease-in-out;
+        }
+
+        body.light {
+            background: linear-gradient(#c9d6ff, #e2e2e2);
+            color: #333;
+        }
+
+        .container {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: #fff;
+            transition: 0.3s ease-in-out;
+            position: relative;
+        }
+
+        body.light .container {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-box {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transition: 0.3s ease-in-out;
+        }
+
+        body.light .input-box input {
+            background: rgba(0,0,0,0.05);
+            color: #333;
+        }
+
+        .input-box label {
+            position: absolute;
+            left: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        body.light .input-box label {
+            color: #333;
+        }
+
+        .input-box input:focus + label,
+        .input-box input:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 12px;
+            color: #00bfff;
+        }
+
+        .input-box svg {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+            transition: 0.3s;
+        }
+
+        body.light .input-box svg {
+            fill: #333;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: #fff;
+            color: #6a4fbf;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        body.light .login-btn {
+            background: #6a4fbf;
+            color: #fff;
+        }
+
+        .login-btn:hover {
+            opacity: 0.8;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        body.light a {
+            color: #6a4fbf;
+        }
+
+        .register {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .input-box input:focus {
+            border: 1px solid #00bfff;
+            box-shadow: 0 0 8px #00bfff;
+        }
+
+        /* Botão de alternar tema */
+        #toggleTheme {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.3);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        body.light #toggleTheme {
+            background: rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        #toggleTheme:hover {
+            opacity: 0.8;
+        }
+
+        /* Botão mostrar senha */
+        .show-pass {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        body.light .show-pass {
+            color: #333;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="toggleTheme">🌙</button>
+        <h2>Login</h2>
+
+        <div class="input-box">
+            <input type="text" id="username" placeholder=" " required />
+            <label>Username</label>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder=" " required />
+            <label>Password</label>
+            <button type="button" class="show-pass" onclick="togglePassword()">👁️</button>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 1a4 4 0 0 0-4 4v2H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4z"/></svg>
+        </div>
+
+        <div class="options">
+            <label><input type="checkbox"> Remember me</label>
+            <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+        <p class="register">Don't have an account? <a href="#">Register</a></p>
+    </div>
+
+    <script>
+        // Alternar tema claro/escuro
+        const toggleBtn = document.getElementById('toggleTheme');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light');
+            toggleBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
+        });
+
+        // Mostrar/ocultar senha
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            if (passInput.type === "password") {
+                passInput.type = "text";
+            } else {
+                passInput.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>

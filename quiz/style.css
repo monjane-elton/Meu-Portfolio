@@ -1,0 +1,206 @@
+/* ===== Reset básico ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #e3d9c7; /* creme suave mais escuro */
+    color: #3e3a36; /* castanho escuro */
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #6c4f3d; /* castanho médio */
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    color: #5a5045;
+}
+
+/* ===== Main Sections ===== */
+main section {
+    background: #d8cbb8; /* creme médio */
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(108, 79, 61, 0.2);
+    transition: 0.3s;
+}
+
+main section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(108, 79, 61, 0.3);
+}
+
+/* ===== Títulos das seções ===== */
+main section h2 {
+    color: #6c9471; /* verde suave */
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+/* ===== Formulários ===== */
+form {
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+textarea,
+select,
+input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #bfa88a; /* castanho claro */
+    margin-top: 5px;
+    margin-bottom: 15px;
+    background: #cfc0aa; /* creme médio */
+    color: #3e3a36;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #6c9471;
+    box-shadow: 0 0 8px rgba(108, 148, 113, 0.4);
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #5a5045;
+    font-weight: 500;
+}
+
+/* Botões */
+button {
+    padding: 10px 20px;
+    background: #6c9471; /* verde suave */
+    color: #f7f2e7; /* creme claro */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a7b5d;
+    box-shadow: 0 0 10px rgba(108, 148, 113, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Inputs tipo radio e checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Tabela de pontuação */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th,
+table td {
+    border: 1px solid #bfa88a; /* castanho claro */
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background: #bfa88a; /* castanho médio */
+    color: #3e3a36;
+}
+
+table td {
+    background: #d8cbb8; /* creme médio */
+    color: #4a433a;
+}
+
+table tfoot td {
+    background: #cfc0aa; /* creme mais claro */
+    font-style: italic;
+}
+
+/* Detalhes de respostas */
+details {
+    margin-top: 15px;
+    background: #cfc0aa;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+details summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #6c9471; /* verde suave */
+}
+
+/* Figures */
+figure {
+    margin: 15px 0;
+    text-align: center;
+}
+
+figure img {
+    max-width: 150px;
+    border-radius: 8px;
+    border: 2px solid #6c9471; /* verde suave */
+}
+
+figcaption {
+    font-size: 12px;
+    color: #5a5045;
+    margin-top: 5px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #5a5045;
+}
+
+footer a {
+    color: #6c9471; /* verde suave */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media(max-width: 600px){
+    main section {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
